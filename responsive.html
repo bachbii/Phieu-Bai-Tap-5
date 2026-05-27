@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <!-- QUAN TRỌNG: thiếu thẻ này trang sẽ không responsive trên điện thoại -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1 — Responsive Product Page</title>
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-wrap">
+            <div class="logo">📦 ShopViet</div>
+
+            <!-- Hamburger button — chỉ hiện trên mobile -->
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">☰</button>
+
+            <!-- Navigation — ẩn trên mobile, hiện trên desktop -->
+            <nav class="main-nav" id="mainNav">
+                <a href="#">Trang chủ</a>
+                <a href="#">Điện thoại</a>
+                <a href="#">Laptop</a>
+                <a href="#">Phụ kiện</a>
+                <a href="#">Flash Sale</a>
+            </nav>
+
+            <div class="header-icons">
+                <span>🔍</span>
+                <span>🛒</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- LAYOUT CHÍNH -->
+    <div class="content-layout">
+
+        <!-- SIDEBAR — ẩn trên mobile, hiện trên desktop -->
+        <aside class="sidebar">
+            <h3>Lọc sản phẩm</h3>
+
+            <div class="filter-block">
+                <h4>Danh mục</h4>
+                <label><input type="checkbox" checked> Tất cả</label>
+                <label><input type="checkbox"> Điện thoại</label>
+                <label><input type="checkbox"> Laptop</label>
+                <label><input type="checkbox"> Máy tính bảng</label>
+                <label><input type="checkbox"> Phụ kiện</label>
+            </div>
+
+            <div class="filter-block">
+                <h4>Giá</h4>
+                <label><input type="radio" name="price"> Dưới 5 triệu</label>
+                <label><input type="radio" name="price"> 5 - 15 triệu</label>
+                <label><input type="radio" name="price"> 15 - 30 triệu</label>
+                <label><input type="radio" name="price"> Trên 30 triệu</label>
+            </div>
+
+            <div class="filter-block">
+                <h4>Đánh giá</h4>
+                <label><input type="checkbox"> ⭐⭐⭐⭐⭐ (5 sao)</label>
+                <label><input type="checkbox"> ⭐⭐⭐⭐ (4 sao+)</label>
+                <label><input type="checkbox"> ⭐⭐⭐ (3 sao+)</label>
+            </div>
+
+            <button class="btn-apply">Áp dụng</button>
+        </aside>
+
+        <!-- PRODUCT GRID -->
+        <main class="main-content">
+            <div class="product-controls">
+                <span class="result-count">Tìm thấy 8 sản phẩm</span>
+                <select class="sort-select">
+                    <option>Phổ biến nhất</option>
+                    <option>Giá: Thấp → Cao</option>
+                    <option>Giá: Cao → Thấp</option>
+                    <option>Mới nhất</option>
+                </select>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="card-img" style="background: linear-gradient(135deg,#667eea,#764ba2)">📱</div>
+                    <div class="card-body">
+                        <h3>iPhone 15 Pro</h3>
+                        <p>Chip A17 Pro, camera 48MP, titanium design</p>
+                        <span class="price">27.990.000đ</span>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img" style="background: linear-gradient(135deg,#f093fb,#f5576c)">💻</div>
+                    <div class="card-body">
+                        <h3>MacBook Pro 14" M3</h3>
+                        <p>M3 Pro chip, 18GB RAM, 512GB SSD</p>
+                        <span class="price">52.990.000đ</span>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img" style="background: linear-gradient(135deg,#4facfe,#00f2fe)">🎧</div>
+                    <div class="card-body">
+                        <h3>Sony WH-1000XM5</h3>
+                        <p>Chống ồn ANC, pin 30 giờ, Hi-Res audio</p>
+                        <span class="price">8.490.000đ</span>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img" style="background: linear-gradient(135deg,#43e97b,#38f9d7)">⌚</div>
+                    <div class="card-body">
+                        <h3>Apple Watch Series 9</h3>
+                        <p>S9 SiP chip, Always-on display, ECG</p>
+                        <span class="price">11.990.000đ</span>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img" style="background: linear-gradient(135deg,#fa709a,#fee140)">📷</div>
+                    <div class="card-body">
+                        <h3>Fujifilm X100VI</h3>
+                        <p>40MP X-Trans sensor, IBIS, film simulations</p>
+                        <span class="price">42.990.000đ</span>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img" style="background: linear-gradient(135deg,#a18cd1,#fbc2eb)">🖥️</div>
+                    <div class="card-body">
+                        <h3>LG 4K UltraFine 27"</h3>
+                        <p>IPS Nano, 99% DCI-P3, Thunderbolt 4</p>
+                        <span class="price">18.990.000đ</span>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img" style="background: linear-gradient(135deg,#ffecd2,#fcb69f)">🎮</div>
+                    <div class="card-body">
+                        <h3>ASUS ROG Ally X</h3>
+                        <p>Ryzen Z1 Extreme, 24GB RAM, 1TB SSD</p>
+                        <span class="price">24.990.000đ</span>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-img" style="background: linear-gradient(135deg,#96fbc4,#f9f586)">🔋</div>
+                    <div class="card-body">
+                        <h3>Samsung Galaxy Tab S9</h3>
+                        <p>AMOLED 11", Snapdragon 8 Gen 2, S-Pen</p>
+                        <span class="price">19.990.000đ</span>
+                        <button class="btn-buy">Mua ngay</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ADS BAR — chỉ hiện trên desktop -->
+        <aside class="ads-bar">
+            <h4>Khuyến mãi</h4>
+            <div class="ad-item">
+                <div style="font-size:28px">🎁</div>
+                <strong>Tặng quà</strong>
+                <small>Mua 2 tặng 1 phụ kiện</small>
+            </div>
+            <div class="ad-item" style="background: linear-gradient(135deg,#667eea,#764ba2); color:#fff;">
+                <div style="font-size:28px">⚡</div>
+                <strong>Flash Sale</strong>
+                <small>Hôm nay 20h-22h</small>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>📦 ShopViet</h4>
+                <p>Hệ thống bán lẻ công nghệ số 1</p>
+            </div>
+            <div class="footer-col">
+                <h4>Hỗ trợ</h4>
+                <a href="#">Bảo hành</a>
+                <a href="#">Đổi trả</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-col">
+                <h4>Liên hệ</h4>
+                <p>📞 1800 6789</p>
+                <p>📧 info@shopviet.vn</p>
+            </div>
+        </div>
+        <p class="footer-copy">© 2025 ShopViet — PBT_05 Lê Duy Bách</p>
+    </footer>
+
+    <script>
+        // Toggle mobile menu
+        const btn = document.getElementById('hamburgerBtn');
+        const nav = document.getElementById('mainNav');
+        btn.addEventListener('click', () => {
+            nav.classList.toggle('nav-open');
+        });
+    </script>
+
+</body>
+</html>

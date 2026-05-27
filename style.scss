@@ -1,0 +1,89 @@
+// style.scss — MAIN FILE
+// Import các partial theo thứ tự: variables -> mixins -> components
+
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'components';
+
+// ===== GLOBAL RESET =====
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $font-primary;
+    background: #f4f5f7;
+    color: #333;
+    line-height: 1.5;
+}
+
+// ===== LAYOUT =====
+.page-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 $spacing-md;
+
+    // Tablet+
+    @include respond-to($breakpoint-tablet) {
+        padding: 0 $spacing-lg;
+    }
+
+    // Desktop+
+    @include respond-to($breakpoint-desktop) {
+        padding: 0 $spacing-xl;
+    }
+}
+
+// ===== PRODUCT GRID (Mobile-First) =====
+.product-grid {
+    display: grid;
+    gap: $spacing-md;
+    grid-template-columns: 1fr; // Mobile: 1 cột
+
+    @include respond-to($breakpoint-tablet) {
+        grid-template-columns: repeat(2, 1fr); // Tablet: 2 cột
+    }
+
+    @include respond-to($breakpoint-desktop) {
+        grid-template-columns: repeat(4, 1fr); // Desktop: 4 cột
+    }
+}
+
+// ===== HERO SECTION =====
+.hero {
+    background: linear-gradient(135deg, $dark-bg, $dark-surface);
+    padding: $spacing-xl $spacing-md;
+    text-align: center;
+
+    @include respond-to($breakpoint-tablet) {
+        padding: 60px $spacing-xl;
+        text-align: left;
+        @include flex-between;
+    }
+
+    h1 {
+        font-size: $font-size-xl;
+        color: $text-light;
+        margin-bottom: $spacing-md;
+
+        @include respond-to($breakpoint-desktop) {
+            font-size: 48px;
+        }
+    }
+
+    p {
+        font-size: $font-size-base;
+        color: $text-muted;
+        margin-bottom: $spacing-lg;
+    }
+}
+
+// ===== Lệnh compile SCSS -> CSS =====
+// sass scss/style.scss style.css
+// hoặc theo dõi thay đổi tự động:
+// sass --watch scss/style.scss:style.css
+//
+// Nếu dùng npm: npm install -g sass
+// Kiểm tra version: sass --version

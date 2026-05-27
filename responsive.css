@@ -1,0 +1,433 @@
+/* ====================================
+   MOBILE-FIRST: CSS mặc định = mobile
+   Thêm min-width để mở rộng lên
+   ==================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: #f4f5f7;
+    color: #333;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+    background: #1a1a2e;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.header-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e94560;
+}
+
+/* Hamburger — hiện trên mobile */
+.hamburger {
+    display: block;  /* mặc định hiện */
+    background: none;
+    border: 1.5px solid #555;
+    color: #ccc;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.hamburger:hover {
+    border-color: #e94560;
+    color: #e94560;
+}
+
+/* Nav — mobile: ẩn mặc định, hiện khi có class nav-open */
+.main-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    background: #16213e;
+    border-radius: 8px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.main-nav.nav-open {
+    display: flex;
+}
+
+.main-nav a {
+    color: #bbb;
+    text-decoration: none;
+    padding: 12px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: color 0.2s, background 0.2s;
+}
+
+.main-nav a:hover {
+    color: #fff;
+    background: rgba(233,69,96,0.15);
+}
+
+.header-icons {
+    display: flex;
+    gap: 12px;
+    font-size: 18px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+/* ===== CONTENT LAYOUT — mobile: 1 cột ===== */
+.content-layout {
+    padding: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Sidebar — ẩn trên mobile */
+.sidebar {
+    display: none;
+}
+
+/* ADS bar — ẩn trên mobile */
+.ads-bar {
+    display: none;
+}
+
+/* ===== PRODUCT GRID — mobile: 1 cột ===== */
+.product-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.result-count {
+    font-size: 13px;
+    color: #666;
+}
+
+.sort-select {
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #444;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: 1fr;  /* mobile: 1 cột */
+    gap: 14px;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.13);
+}
+
+.card-img {
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+}
+
+/* Ảnh responsive */
+.card-img img {
+    max-width: 100%;
+    height: auto;
+}
+
+.card-body {
+    padding: 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin-bottom: 6px;
+}
+
+.card-body p {
+    font-size: 12px;
+    color: #888;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    flex: 1;
+}
+
+.price {
+    color: #e94560;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.btn-buy {
+    padding: 9px 0;
+    background: #1a1a2e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    width: 100%;
+    transition: background 0.2s;
+    margin-top: auto;
+}
+
+.btn-buy:hover {
+    background: #e94560;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+    background: #1a1a2e;
+    color: #aaa;
+    padding: 30px 16px 16px;
+    margin-top: 32px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1fr;  /* mobile: 1 cột */
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.footer-col p,
+.footer-col a {
+    display: block;
+    font-size: 13px;
+    color: #aaa;
+    text-decoration: none;
+    margin-bottom: 6px;
+    transition: color 0.2s;
+}
+
+.footer-col a:hover {
+    color: #e94560;
+}
+
+.footer-copy {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 14px;
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+}
+
+/* ====================================================
+   TABLET — min-width: 768px
+   ==================================================== */
+@media (min-width: 768px) {
+
+    .header-wrap {
+        flex-wrap: nowrap;
+    }
+
+    /* Ẩn hamburger trên tablet+ */
+    .hamburger {
+        display: none;
+    }
+
+    /* Hiện nav ngang */
+    .main-nav {
+        display: flex !important;
+        flex-direction: row;
+        width: auto;
+        background: transparent;
+        margin-top: 0;
+    }
+
+    .main-nav a {
+        border-bottom: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+    }
+
+    /* Layout có 2 cột: main | ads */
+    .content-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 20px;
+    }
+
+    /* Product grid: 2 cột trên tablet */
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Footer: 3 cột */
+    .footer-content {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Font header lớn hơn */
+    .logo {
+        font-size: 20px;
+    }
+}
+
+/* ====================================================
+   DESKTOP — min-width: 1024px
+   ==================================================== */
+@media (min-width: 1024px) {
+
+    /* Layout 3 vùng: sidebar | main | ads */
+    .content-layout {
+        grid-template-columns: 220px 1fr 180px;
+        align-items: start;
+        gap: 20px;
+        padding: 24px;
+    }
+
+    /* Hiện sidebar */
+    .sidebar {
+        display: block;
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        position: sticky;
+        top: 80px;
+    }
+
+    /* Hiện ads bar */
+    .ads-bar {
+        display: block;
+    }
+
+    /* Product grid: 4 cột trên desktop */
+    .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Font size lớn hơn trên desktop */
+    .card-body h3 {
+        font-size: 14px;
+    }
+}
+
+/* ===== SIDEBAR styles ===== */
+.sidebar h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #1a1a2e;
+}
+
+.filter-block {
+    margin-bottom: 18px;
+}
+
+.filter-block h4 {
+    font-size: 12px;
+    color: #999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.filter-block label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 7px;
+    cursor: pointer;
+}
+
+.filter-block label:hover {
+    color: #e94560;
+}
+
+.btn-apply {
+    width: 100%;
+    padding: 9px;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.btn-apply:hover {
+    background: #c73652;
+}
+
+/* ===== ADS BAR styles ===== */
+.ads-bar h4 {
+    font-size: 12px;
+    color: #999;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.ad-item {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    border-radius: 12px;
+    padding: 16px 12px;
+    text-align: center;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.ad-item strong {
+    font-size: 14px;
+    color: #fff;
+}
+
+.ad-item small {
+    font-size: 11px;
+    color: rgba(255,255,255,0.85);
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 — CSS Transitions & Animations</title>
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="page-title">CSS Animations Demo — PBT_05</h1>
+
+        <!-- Hiệu ứng 1: Card hover -->
+        <section class="demo-section">
+            <h2>1. Card Hover Effect</h2>
+            <p class="desc">Hover vào card để thấy hiệu ứng nổi + shadow</p>
+            <div class="card-demo-row">
+                <div class="demo-card">
+                    <div class="demo-card-img emoji-bg-1">📱</div>
+                    <div class="demo-card-body">
+                        <h3>iPhone 15</h3>
+                        <p>Hover để thấy card nổi lên</p>
+                        <span class="demo-price">27.990.000đ</span>
+                    </div>
+                </div>
+                <div class="demo-card">
+                    <div class="demo-card-img emoji-bg-2">💻</div>
+                    <div class="demo-card-body">
+                        <h3>MacBook Air</h3>
+                        <p>Transform translateY(-8px)</p>
+                        <span class="demo-price">32.490.000đ</span>
+                    </div>
+                </div>
+                <div class="demo-card">
+                    <div class="demo-card-img emoji-bg-3">🎮</div>
+                    <div class="demo-card-body">
+                        <h3>PS5</h3>
+                        <p>Box-shadow thay đổi theo</p>
+                        <span class="demo-price">13.990.000đ</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hiệu ứng 2: Button hover -->
+        <section class="demo-section">
+            <h2>2. Button Hover Effects</h2>
+            <p class="desc">Hover vào các nút để thấy hiệu ứng</p>
+            <div class="btn-row">
+                <button class="btn-primary-demo">Mua ngay 🛒</button>
+                <button class="btn-outline-demo">Xem thêm →</button>
+                <button class="btn-danger-demo">Xóa khỏi giỏ</button>
+            </div>
+        </section>
+
+        <!-- Hiệu ứng 3: Image zoom -->
+        <section class="demo-section">
+            <h2>3. Image Zoom on Hover</h2>
+            <p class="desc">Hover vào ô bên dưới để thấy ảnh zoom vào (overflow hidden)</p>
+            <div class="img-zoom-row">
+                <div class="img-zoom-container">
+                    <div class="zoom-img" style="background: linear-gradient(135deg,#667eea,#764ba2); font-size:60px; display:flex; align-items:center; justify-content:center;">📸</div>
+                </div>
+                <div class="img-zoom-container">
+                    <div class="zoom-img" style="background: linear-gradient(135deg,#f093fb,#f5576c); font-size:60px; display:flex; align-items:center; justify-content:center;">🌅</div>
+                </div>
+                <div class="img-zoom-container">
+                    <div class="zoom-img" style="background: linear-gradient(135deg,#4facfe,#00f2fe); font-size:60px; display:flex; align-items:center; justify-content:center;">🌊</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hiệu ứng 4: Loading Spinner -->
+        <section class="demo-section">
+            <h2>4. Loading Spinner</h2>
+            <p class="desc">Dùng @keyframes + animation: spin 1s linear infinite</p>
+            <div class="spinner-row">
+                <div class="spinner"></div>
+                <div class="spinner spinner-sm"></div>
+                <div class="spinner spinner-accent"></div>
+            </div>
+        </section>
+
+        <!-- Hiệu ứng 5: Fade-in animation -->
+        <section class="demo-section">
+            <h2>5. Fade-In Animation (CSS only)</h2>
+            <p class="desc">Các card bên dưới fade in từ dưới lên — dùng @keyframes fadeInUp</p>
+            <div class="fadein-row">
+                <div class="fadein-card" style="animation-delay: 0s">
+                    <div style="font-size:36px">🏠</div>
+                    <h4>Card 1</h4>
+                    <p>animation-delay: 0s</p>
+                </div>
+                <div class="fadein-card" style="animation-delay: 0.15s">
+                    <div style="font-size:36px">🚀</div>
+                    <h4>Card 2</h4>
+                    <p>animation-delay: 0.15s</p>
+                </div>
+                <div class="fadein-card" style="animation-delay: 0.3s">
+                    <div style="font-size:36px">⚡</div>
+                    <h4>Card 3</h4>
+                    <p>animation-delay: 0.3s</p>
+                </div>
+                <div class="fadein-card" style="animation-delay: 0.45s">
+                    <div style="font-size:36px">🎯</div>
+                    <h4>Card 4</h4>
+                    <p>animation-delay: 0.45s</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

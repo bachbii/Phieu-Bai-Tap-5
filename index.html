@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PBT_05 — Lê Duy Bách</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0d0f1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, #1a1d2e, #16213e);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .header-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .header-title span {
+            color: #e94560;
+        }
+
+        .header-sub {
+            font-size: 13px;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        /* ===== TAB NAV ===== */
+        .tab-nav {
+            display: flex;
+            gap: 8px;
+            padding: 24px 40px 0;
+        }
+
+        .tab-btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 10px 10px 0 0;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: #1a1d2e;
+            color: #888;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-bottom: none;
+        }
+
+        .tab-btn.active {
+            background: #e94560;
+            color: #fff;
+            border-color: #e94560;
+        }
+
+        .tab-btn:not(.active):hover {
+            background: #23263a;
+            color: #ccc;
+        }
+
+        /* ===== IFRAME WRAPPER ===== */
+        .iframe-wrapper {
+            margin: 0 40px 40px;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 0 12px 12px 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+            background: #fff;
+        }
+
+        .iframe-wrapper iframe {
+            width: 100%;
+            height: 85vh;
+            border: none;
+            display: block;
+        }
+
+        /* ===== BADGES ===== */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .badge-b1 { background: rgba(79,172,254,0.15); color: #4facfe; border: 1px solid #4facfe44; }
+        .badge-b2 { background: rgba(67,233,123,0.15); color: #43e97b; border: 1px solid #43e97b44; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div>
+            <div class="header-title">📋 PBT_05 — <span>CSS Responsive & Animations</span></div>
+            <div class="header-sub">Lê Duy Bách · Bấm vào tab để chuyển bài</div>
+        </div>
+    </div>
+
+    <div class="tab-nav">
+        <button class="tab-btn active" id="btn1" onclick="showTab('responsive.html', 'btn1')">
+            B1 — Responsive Layout <span class="badge badge-b1">responsive.html</span>
+        </button>
+        <button class="tab-btn" id="btn2" onclick="showTab('animations.html', 'btn2')">
+            B2 — CSS Animations <span class="badge badge-b2">animations.html</span>
+        </button>
+    </div>
+
+    <div class="iframe-wrapper">
+        <iframe id="preview" src="responsive.html"></iframe>
+    </div>
+
+    <script>
+        function showTab(src, btnId) {
+            document.getElementById('preview').src = src;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(btnId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

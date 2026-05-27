@@ -1,0 +1,286 @@
+/* ============ ANIMATIONS.CSS ============
+   PBT_05 — Bài B2: CSS Transitions & Animations
+   Lê Duy Bách
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f1117;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #fff;
+    text-align: center;
+}
+
+.demo-section {
+    background: #1a1d27;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.demo-section h2 {
+    font-size: 18px;
+    color: #e94560;
+    margin-bottom: 6px;
+}
+
+.desc {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* ===== HIỆU ỨNG 1: CARD HOVER ===== */
+.card-demo-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.demo-card {
+    flex: 1;
+    min-width: 180px;
+    background: #23263a;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    /* TRANSITION — smooth 0.3s cho transform và shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.demo-card:hover {
+    transform: translateY(-8px);      /* nổi lên 8px */
+    box-shadow: 0 16px 40px rgba(233, 69, 96, 0.25);  /* shadow đậm hơn + màu */
+}
+
+.demo-card-img {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+}
+
+.emoji-bg-1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+.emoji-bg-2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+.emoji-bg-3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+
+.demo-card-body {
+    padding: 14px;
+}
+
+.demo-card-body h3 {
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.demo-card-body p {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.demo-price {
+    color: #e94560;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* ===== HIỆU ỨNG 2: BUTTON HOVER ===== */
+.btn-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Button Primary */
+.btn-primary-demo {
+    padding: 12px 24px;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    /* transition để đổi màu và scale mượt */
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-demo:hover {
+    background-color: #c73652;
+    transform: scale(1.05);   /* scale nhẹ */
+    box-shadow: 0 6px 20px rgba(233, 69, 96, 0.4);
+}
+
+/* Button Outline */
+.btn-outline-demo {
+    padding: 12px 24px;
+    background: transparent;
+    color: #4facfe;
+    border: 2px solid #4facfe;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-outline-demo:hover {
+    background-color: #4facfe;
+    color: #0f1117;
+    transform: scale(1.05);
+}
+
+/* Button Danger */
+.btn-danger-demo {
+    padding: 12px 24px;
+    background: #2a2d3e;
+    color: #ff6b6b;
+    border: 1.5px solid #ff6b6b;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-danger-demo:hover {
+    background: #ff6b6b;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* ===== HIỆU ỨNG 3: IMAGE ZOOM ===== */
+.img-zoom-row {
+    display: flex;
+    gap: 14px;
+}
+
+/* Container: overflow hidden để ảnh zoom không tràn ra ngoài */
+.img-zoom-container {
+    flex: 1;
+    height: 150px;
+    border-radius: 12px;
+    overflow: hidden;    /* QUAN TRỌNG — clip phần ảnh zoom ra ngoài */
+    cursor: pointer;
+}
+
+.zoom-img {
+    width: 100%;
+    height: 100%;
+    /* transition cho transform */
+    transition: transform 0.4s ease;
+}
+
+.img-zoom-container:hover .zoom-img {
+    transform: scale(1.15);  /* zoom vào 15% khi hover */
+}
+
+/* ===== HIỆU ỨNG 4: LOADING SPINNER ===== */
+
+/* @keyframes xoay vòng 360 độ liên tục */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid rgba(255,255,255,0.1);
+    border-top-color: #e94560;   /* chỉ cạnh trên có màu — tạo cảm giác xoay */
+    border-radius: 50%;
+    animation: spin 1s linear infinite; /* spin mượt, không giật, lặp mãi */
+}
+
+.spinner-sm {
+    width: 28px;
+    height: 28px;
+    border-width: 3px;
+    border-top-color: #4facfe;
+    animation-duration: 0.7s;    /* nhanh hơn */
+}
+
+.spinner-accent {
+    border-top-color: #43e97b;
+    border-right-color: #43e97b; /* 2 cạnh màu — spinner khác kiểu */
+    animation-duration: 1.3s;
+}
+
+/* ===== HIỆU ỨNG 5: FADE-IN ===== */
+
+/* @keyframes từ transparent + dịch xuống → hiện ra + lên trên */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);   /* bắt đầu từ dưới 20px */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);      /* kết thúc ở vị trí bình thường */
+    }
+}
+
+.fadein-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.fadein-card {
+    flex: 1;
+    min-width: 150px;
+    background: #23263a;
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.06);
+
+    /* Áp dụng animation fadeInUp */
+    animation: fadeInUp 0.5s ease forwards;
+    /* forwards: giữ nguyên trạng thái kết thúc sau khi animation xong */
+    opacity: 0;  /* ban đầu transparent */
+}
+
+.fadein-card h4 {
+    color: #fff;
+    font-size: 14px;
+    margin: 8px 0 4px;
+}
+
+.fadein-card p {
+    font-size: 11px;
+    color: #666;
+}

@@ -1,0 +1,71 @@
+// _mixins.scss
+// Các mixins tái sử dụng
+
+@use 'variables' as *;
+
+// ===== Responsive mixin =====
+// Dùng: @include respond-to($breakpoint-tablet) { ... }
+@mixin respond-to($breakpoint) {
+    @media (min-width: $breakpoint) {
+        @content;
+    }
+}
+
+// ===== Flex center (cả ngang và dọc) =====
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// ===== Flex between (space-between, align center) =====
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+// ===== Card shadow with hover =====
+@mixin card-shadow {
+    box-shadow: $shadow-sm;
+    transition: transform $transition-normal, box-shadow $transition-normal;
+
+    &:hover {
+        transform: translateY(-6px);
+        box-shadow: $shadow-lg;
+    }
+}
+
+// ===== Button base style =====
+@mixin btn-base($bg, $color: $text-light) {
+    padding: $spacing-sm $spacing-lg;
+    background: $bg;
+    color: $color;
+    border: none;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition-fast;
+
+    &:hover {
+        opacity: 0.88;
+        transform: scale(1.03);
+    }
+}
+
+// ===== Truncate text (1 dòng với ...) =====
+@mixin truncate {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+// ===== Absolute position shorthand =====
+@mixin absolute($top: auto, $right: auto, $bottom: auto, $left: auto) {
+    position: absolute;
+    top: $top;
+    right: $right;
+    bottom: $bottom;
+    left: $left;
+}
